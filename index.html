@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة خاصة لأجمل إنسانة ✨</title>
+    <!-- استدعاء مكتبة الألعاب النارية والقصاصات الملونة الاحترافية -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #ff6584;
+            --secondary-color: #ff3366;
+            --bg-color: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- شاشة الهدية (قبل الفتح) --- */
+        #gift-screen {
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .gift-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        /* حركات نبض الهدية لجذب الانتباه */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1); }
+        }
+
+        .gift-text {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        /* --- بطاقة التهنئة (بعد الفتح) --- */
+        #card-screen {
+            display: none;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255, 101, 132, 0.2);
+            text-align: center;
+            border: 2px solid #fff;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        /* عناصر الزينة (الورد والكيك) */
+        .decorations {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #2b2d42;
+            font-size: 2.2rem;
+            margin: 15px 0;
+            line-height: 1.4;
+            font-weight: 800;
+        }
+
+        h1 span {
+            color: var(--secondary-color);
+            display: block;
+            font-size: 2.5rem;
+            margin-top: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 51, 102, 0.1);
+        }
+
+        .wishes {
+            color: #6c757d;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشاشة الأولى: علبة الهدية -->
+    <div id="gift-screen">
+        <div class="gift-container" onclick="revealSurprise()">
+            <!-- استخدمنا إيموجي كبير بتأثير احترافي ويمكنك استبداله بصورة لاحقاً -->
+            <div style="font-size: 130px; line-height: 1;">🎁</div>
+        </div>
+        <div class="gift-text">لديكِ هدية خاصة.. اضغطي للفتح ✨</div>
+    </div>
+
+    <!-- الشاشة الثانية: بطاقة المعايدة الفاخرة -->
+    <div id="card-screen">
+        <div class="card">
+            <div class="decorations">
+                <span>🌹</span>
+                <span>🎂</span>
+                <span>🌹</span>
+            </div>
+            <h1>عيد ميلاد سعيد <br><span>يا أجمل إنسانة في الكون ✨</span></h1>
+            <p class="wishes">كل عام وأنتِ بخير، وصحة، وسعادة. أتمنى أن تحمل لكِ هذه السنة كل ما يتطلع إليه قلبكِ الجميل من فرح ونجاح.</p>
+            <div style="font-size: 2rem; margin-top: 20px;">🌸💖🌸</div>
+        </div>
+    </div>
+
+    <script>
+        function revealSurprise() {
+            const giftScreen = document.getElementById('gift-screen');
+            const cardScreen = document.getElementById('card-screen');
+
+            // 1. إخفاء شاشة الهدية بسلاسة
+            giftScreen.style.opacity = '0';
+            giftScreen.style.transform = 'scale(0.5)';
+            
+            setTimeout(() => {
+                giftScreen.style.display = 'none';
+                
+                // 2. إظهار بطاقة التهنئة الاحترافية
+                cardScreen.style.display = 'block';
+                setTimeout(() => {
+                    cardScreen.style.opacity = '1';
+                    cardScreen.style.transform = 'scale(1)';
+                    
+                    // 3. إطلاق تأثير القصاصات الملونة الاحترافي (Confetti)
+                    triggerConfetti();
+                }, 50);
+            }, 500);
+        }
+
+        function triggerConfetti() {
+            // تأثير متفجر أول
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#ff6584', '#ff3366', '#ffccd5', '#ffb3c1', '#ffffff']
+            });
+
+            // تأثير متساقط مستمر لمدة 3 ثوانٍ
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff6584', '#ff3366']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff6584', '#ff3366']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
